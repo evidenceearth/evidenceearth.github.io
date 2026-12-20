@@ -5,38 +5,318 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; script-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Evidence Earth | Coming Soon | Restore Earth Through Intelligence, Science, and Collective Action</title>
-  <meta name="description" content="Restore Earth Through Intelligence, Science, and Collective Action. An educational environmental project, coming soon.">
+  <title>Evidence Earth | Restore Earth Through Intelligence, Science, and Collective Action</title>
+  <meta name="description" content="Restore Earth Through Intelligence, Science, and Collective Action. Evidence Earth is an evidence-first environmental intelligence prototype for restoring ecosystems.">
   <style>
+    :root {
+      --forest: #1f3d2b;
+      --leaf: #3f7a4f;
+      --soil: #9c4a1a;
+      --paper: #f6f4ee;
+      --ink: #1d2620;
+      --muted: #55625a;
+      --line: #d9d6c9;
+    }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6; color: #1d2620; background: #f6f4ee;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
     }
-    main {
-      flex: 1; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; text-align: center; padding: 3rem 1.25rem;
-      background: #1f3d2b; color: #fff;
+    a { color: var(--leaf); }
+    .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+    header.hero {
+      background: var(--forest);
+      color: #fff;
+      padding: 4rem 0 3.5rem;
+      text-align: center;
     }
-    .soon { letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.85rem; opacity: 0.85; margin: 0 0 1rem; }
-    h1 { font-size: clamp(1.6rem, 4.5vw, 2.6rem); line-height: 1.25; margin: 0 0 1rem; max-width: 40rem; }
-    p.lede { max-width: 34rem; margin: 0; opacity: 0.92; font-size: 1.05rem; }
-    footer { padding: 1.25rem; text-align: center; font-size: 0.88rem; color: #55625a; }
+    .brand { letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.85rem; opacity: 0.85; margin: 0 0 1rem; }
+    h1 { font-size: clamp(1.7rem, 4.5vw, 2.8rem); line-height: 1.2; margin: 0 auto 1rem; max-width: 40rem; }
+    .lede { max-width: 38rem; margin: 0 auto; opacity: 0.92; font-size: 1.1rem; }
+    .status {
+      display: inline-block; margin-top: 1.75rem; padding: 0.35rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.5); border-radius: 999px; font-size: 0.9rem;
+    }
+    section { padding: 3rem 0 0; }
+    h2 { font-size: 1.5rem; color: var(--forest); margin: 0 0 0.75rem; }
+    p { margin: 0 0 1rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; }
+    .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; color: var(--forest); }
+    .card .q { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.6rem; }
+    .card ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+    .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 4px; margin-left: 0.35rem; }
+    .live { background: #dcebdc; color: #1c4a2a; }
+    .planned { background: #ece4d6; color: #6b4a1a; }
+    .principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+    .principles li { background: #fff; border-left: 4px solid var(--leaf); padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; }
+    .notice {
+      background: #fff6e0; border-bottom: 1px solid #e3cf9a; color: #4a3a10;
+      font-size: 0.92rem; text-align: center; padding: 0.6rem 1.25rem;
+    }
+    .disclosure { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.4rem; }
+    .disclosure h3 { margin: 1rem 0 0.25rem; font-size: 1rem; color: var(--forest); }
+    .disclosure h3:first-of-type { margin-top: 0; }
+    .disclosure p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    footer { margin-top: 3.5rem; padding: 1.75rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; text-align: center; }
+    footer strong { color: var(--forest); }
   </style>
 </head>
 <body>
-  <main>
-    <p class="soon">Evidence Earth &middot; Coming soon</p>
-    <h1>Restore Earth Through Intelligence, Science, and Collective Action.</h1>
-    <p class="lede">
-      An independent, educational project about using open environmental data
-      to understand and restore ecosystems. Work in progress.
-    </p>
+  <div class="notice" role="note">
+    <strong>For educational information only.</strong> Content on this site may be
+    incomplete or incorrect. Please do your own research. See the
+    <a href="#disclosure">full disclosure</a>.
+  </div>
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand">Evidence Earth</p>
+      <h1>Restore Earth Through Intelligence, Science, and Collective Action.</h1>
+      <p class="lede">
+        An environmental intelligence platform that helps people understand a
+        place, plan restoration with evidence, and follow what happens next.
+      </p>
+      <span class="status">Prototype in development. Not a finished scientific system.</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="what">
+      <h2 id="what">What we are building</h2>
+      <p>
+        Restoration decisions are often made with scattered, undated or
+        overconfident information. Evidence Earth brings together satellite
+        records, climate data, species records and field reports for a single
+        site, and shows where each number came from, how it was measured and
+        what it cannot tell you.
+      </p>
+      <p>
+        It starts with forest and ecosystem restoration and is designed to grow
+        toward broader environmental monitoring.
+      </p>
+    </section>
+
+    <section aria-labelledby="areas">
+      <h2 id="areas">Five areas of work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Observe</h3>
+          <p class="q">What is happening, and how has it changed?</p>
+          <ul>
+            <li>Site boundaries on a map <span class="tag live">Working</span></li>
+            <li>Tree-cover loss by year, 2001 onward <span class="tag live">Working</span></li>
+            <li>Climate history from 1950 <span class="tag live">Working</span></li>
+            <li>Fire and air quality near a site <span class="tag live">Working</span></li>
+            <li>Atmospheric CO2 <span class="tag live">Working</span></li>
+            <li>Century-long forest timelapse <span class="tag planned">Planned</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Understand</h3>
+          <p class="q">Why might it be happening?</p>
+          <ul>
+            <li>Native plant status from Kew's checklist <span class="tag live">Working</span></li>
+            <li>Rule-based investigation of a site <span class="tag live">Working</span></li>
+            <li>Human health and environment links <span class="tag planned">Partly</span></li>
+            <li>Wildlife and ecosystem dependencies <span class="tag planned">Planned</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Predict</h3>
+          <p class="q">What could happen next?</p>
+          <ul>
+            <li>What-if scenario lab <span class="tag live">Early</span></li>
+            <li>Early-warning signals from observed data <span class="tag live">Early</span></li>
+            <li>Validated forecasts <span class="tag planned">Planned</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Act</h3>
+          <p class="q">What can people do about it?</p>
+          <ul>
+            <li>Suitability review for a site <span class="tag live">Working</span></li>
+            <li>Restoration planning aid <span class="tag live">Working</span></li>
+            <li>Planting and monitoring records <span class="tag live">Working</span></li>
+            <li>Projects and partners <span class="tag planned">Planned</span></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Learn</h3>
+          <p class="q">How do we get more accurate?</p>
+          <ul>
+            <li>Citizen observations with review <span class="tag live">Working</span></li>
+            <li>Model transparency registry <span class="tag live">Working</span></li>
+            <li>Validation against field outcomes <span class="tag planned">Planned</span></li>
+          </ul>
+        </article>
+      </div>
+      <p style="margin-top:1rem;color:var(--muted);font-size:0.92rem">
+        "Working" means it runs in the current prototype. It does not mean it
+        has been validated against real-world outcomes.
+      </p>
+    </section>
+
+    <section aria-labelledby="principles">
+      <h2 id="principles">How we handle evidence</h2>
+      <ul class="principles">
+        <li><strong>Evidence first.</strong> Every result shows its source, date, method and limitations.</li>
+        <li><strong>Missing is shown as missing.</strong> We do not fill gaps with invented numbers.</li>
+        <li><strong>No false precision.</strong> No made-up survival percentages and no single "Earth health score".</li>
+        <li><strong>Transparent models.</strong> Each analysis is listed with what it does and that it has not yet been tested against outcomes.</li>
+        <li><strong>People stay in charge.</strong> Citizen reports are reviewed, and they never silently retrain a model.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Data we draw on</h2>
+      <p>
+        Global Forest Watch and the University of Maryland (tree-cover loss),
+        Copernicus ERA5 via Open-Meteo (climate), NASA FIRMS (fire), CAMS (air
+        quality), NOAA (carbon dioxide), GBIF (species records), the Royal
+        Botanic Gardens, Kew (native plant status) and USGS (earthquakes).
+      </p>
+    </section>
+    <section aria-labelledby="disclosure-title" id="disclosure">
+      <h2 id="disclosure-title">Disclosure</h2>
+      <div class="disclosure">
+        <h3>Purpose and good faith</h3>
+        <p>
+          Evidence Earth is a volunteer-style, good-faith effort to raise awareness
+          about the environment and to explore how data can support
+          restoration. It is a prototype in development, shared for
+          educational and informational purposes only.
+        </p>
+        <h3>Not advice</h3>
+        <p>
+          Nothing on this site is professional, scientific, environmental,
+          engineering, ecological, forestry, legal, financial, investment or
+          medical advice. Using this site does not create any advisory,
+          consulting, fiduciary or professional relationship between you and
+          Evidence Earth, its owners, contributors or affiliates.
+        </p>
+        <h3>Information may be incorrect</h3>
+        <p>
+          Content, maps, charts, scores, plans and analyses may be incomplete,
+          out of date, simplified or wrong. Data comes from third parties with
+          their own errors, resolution limits and delays. Our analyses use
+          simple rules that have not been validated against real-world
+          outcomes. Absence of data does not mean absence of a problem, and
+          results are not predictions or guarantees.
+        </p>
+        <h3>Do your own research</h3>
+        <p>
+          You are responsible for verifying anything important with the
+          original sources and with qualified local experts before acting on
+          it. Do not rely on this site alone for decisions about land use,
+          planting, restoration projects, purchases, investments, health,
+          safety or emergencies. In an emergency, contact your local
+          authorities.
+        </p>
+        <h3>Provided "as is"</h3>
+        <p>
+          The site and all content are provided "as is" and "as available",
+          without warranties of any kind, express or implied, including
+          accuracy, completeness, reliability, availability, fitness for a
+          particular purpose or non-infringement.
+        </p>
+        <h3>Limitation of liability</h3>
+        <p>
+          To the fullest extent permitted by law, Evidence Earth, its owners,
+          contributors, volunteers and affiliates are not responsible or
+          liable for any loss, damage, cost or claim of any kind, direct or
+          indirect, arising from the use of, inability to use, or reliance on
+          this site or its content, including any incorrect, incomplete or
+          outdated information. You use the site at your own risk.
+        </p>
+        <h3>User submissions</h3>
+        <p>
+          Observations or other material submitted by users are the
+          submitter's own responsibility. They are not verified unless
+          explicitly marked as reviewed, and we do not endorse them. Do not
+          submit personal, confidential or sensitive information.
+        </p>
+        <h3>Third-party data, names and links</h3>
+        <p>
+          Data providers are credited for their data. Naming them does not
+          mean they endorse, sponsor or are affiliated with Evidence Earth, and
+          they are not responsible for our analyses or any errors in them.
+          Third-party data remains subject to its own licenses and terms, and
+          we are not responsible for external sites we link to.
+        </p>
+        <h3>Changes</h3>
+        <p>
+          Content, features and this disclosure may change or be removed at any
+          time without notice. By using this site you accept this disclosure.
+          If you do not accept it, please do not use the site.
+        </p>
+      </div>
+    </section>
+    <section aria-labelledby="privacy-title" id="privacy">
+      <h2 id="privacy-title">Privacy and Terms</h2>
+      <div class="disclosure">
+        <h3>What this site collects</h3>
+        <p>
+          This is a static information page. It has no forms, accounts,
+          comments, search boxes or uploads, so you cannot submit anything to
+          it, and we do not ask for or collect personal information. We do not
+          use cookies, analytics, advertising or tracking scripts, and the page
+          loads no external fonts, images or code.
+        </p>
+        <h3>Hosting</h3>
+        <p>
+          The page is served by a third-party hosting provider. Like most web
+          hosts, it may automatically log technical information such as IP
+          address, browser type and time of visit. We do not control or use
+          those logs. Please see the hosting provider's own privacy policy for
+          details.
+        </p>
+        <h3>Payments</h3>
+        <p>
+          We do not sell anything, accept payments, donations or sponsorship
+          through this site, or ask for money in any form.
+        </p>
+        <h3>The application is not public</h3>
+        <p>
+          The Evidence Earth application described above is a prototype that is not
+          open to the public at this time. If it is opened later, this section
+          will be updated before it collects anything, including what is
+          collected, why, who can see it, and how to request removal.
+        </p>
+        <h3>Terms of use</h3>
+        <p>
+          You may read and share this page for personal, educational and
+          non-commercial purposes. Please do not misrepresent it, imply
+          endorsement by us, or present its content as professional advice.
+          Names, logos and data from third parties belong to their owners and
+          are subject to their own terms. The disclosure above forms part of
+          these terms.
+        </p>
+        <h3>External links</h3>
+        <p>
+          This page does not currently link to external sites. If links are
+          added, we are not responsible for the content or practices of those
+          sites.
+        </p>
+        <h3>Changes</h3>
+        <p>
+          We may update this section at any time. Continued use of the page
+          means you accept the current version.
+        </p>
+      </div>
+    </section>
   </main>
+
   <footer>
-    For educational information only. Content may be incomplete or incorrect;
-    please do your own research. This page collects no personal data.
+    <div class="wrap">
+      <p><strong>Restore Earth Through Intelligence, Science, and Collective Action.</strong></p>
+      <p>
+        For educational information only. Content may be incorrect, so please do
+        your own research. See the <a href="#disclosure">disclosure</a> and <a href="#privacy">privacy and terms</a>.
+      </p>
+    </div>
   </footer>
 </body>
 </html>
